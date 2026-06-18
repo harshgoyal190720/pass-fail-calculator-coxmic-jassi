@@ -128,6 +128,55 @@
         }
         return msgs.length ? msgs.join('. ') : 'You meet all pass requirements!';
       }
+    },
+    {
+      id: 'ca-att-ete',
+      title: 'CA + Attendance + ETE Subject',
+      description: 'Evaluation: CA 50 · Attendance 20 · ETE 30',
+      icon: 'layers',
+      maxTotal: 100,
+      fields: [
+        { id: 'ca', label: 'CA Marks', max: 50 },
+        { id: 'attendance', label: 'Attendance Marks', max: 20 },
+        { id: 'ete', label: 'ETE Marks', max: 30 }
+      ],
+      calculate: (v) => v.ca + v.attendance + v.ete,
+      checkPass: (v, total) => total >= 40 && v.ete >= 9,
+      getMarksNeeded: (v, total) => {
+        const msgs = [];
+        if (total < 40) msgs.push(`Need <strong>${40 - total}</strong> more marks to reach 40 total`);
+        if (v.ete < 9) msgs.push(`Need ETE ≥ 9 (short by <strong>${9 - v.ete}</strong>)`);
+        return msgs.length ? msgs.join('. ') : 'You meet all pass requirements!';
+      }
+    },
+    {
+      id: 'theory-alt',
+      title: 'Theory Subject (Alt Weightage)',
+      description: 'Evaluation: Attendance 5 · CA 40 · MTE 20 · ETE 35',
+      icon: 'book',
+      maxTotal: 100,
+      fields: [
+        { id: 'attendance', label: 'Attendance Marks', max: 5 },
+        { id: 'ca', label: 'CA Marks', max: 40 },
+        { id: 'mte', label: 'MTE Marks', max: 20 },
+        { id: 'ete', label: 'ETE Marks', max: 35 }
+      ],
+      calculate: (v) => v.attendance + v.ca + v.mte + v.ete,
+      checkPass: (v, total) => {
+        const cond1 = total >= 40;
+        const cond2 = v.ete >= 11 || (v.mte + v.ete) >= 17;
+        return cond1 && cond2;
+      },
+      getMarksNeeded: (v, total) => {
+        const msgs = [];
+        if (total < 40) msgs.push(`Need <strong>${40 - total}</strong> more marks to reach 40 total`);
+        if (v.ete < 11 && (v.mte + v.ete) < 17) {
+          const eteNeeded = Math.max(0, 11 - v.ete);
+          const mteEteNeeded = Math.max(0, 17 - (v.mte + v.ete));
+          msgs.push(`Need ETE ≥ 11 (short by ${eteNeeded}) OR MTE+ETE ≥ 17 (short by ${mteEteNeeded})`);
+        }
+        return msgs.length ? msgs.join('. ') : 'You meet all pass requirements!';
+      }
     }
   ];
 
@@ -149,6 +198,7 @@
     code: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>',
     database: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>',
     message: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>',
+    layers: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>',
     check: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>',
     copy: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>',
     share: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>',
