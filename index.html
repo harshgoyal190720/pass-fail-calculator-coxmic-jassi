@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Free LPU Pass/Fail Calculator for Theory, Practical, C Programming, DBMS and Communication Skills subjects. Instantly predict your result before official declaration.">
+  <meta name="keywords" content="LPU Result Calculator, LPU Pass Fail Calculator, LPU Marks Calculator, LPU Theory Calculator, LPU Practical Calculator, LPU Communication Skills Calculator">
+  <meta name="author" content="Coxmic Jassi">
+  <meta name="theme-color" content="#0f172a">
+  <title>LPU Pass/Fail Calculator by Coxmic Jassi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Floating background orbs -->
+  <div class="bg-orbs" aria-hidden="true">
+    <span class="orb orb-1"></span>
+    <span class="orb orb-2"></span>
+    <span class="orb orb-3"></span>
+    <span class="orb orb-4"></span>
+  </div>
+
+  <!-- Loading overlay -->
+  <div id="loadingOverlay" class="loading-overlay" aria-hidden="true">
+    <div class="loader">
+      <div class="loader-ring"></div>
+      <p>Loading Calculator...</p>
+    </div>
+  </div>
+
+  <!-- Confetti canvas -->
+  <canvas id="confettiCanvas" class="confetti-canvas" aria-hidden="true"></canvas>
+
+  <!-- Navbar -->
+  <header class="navbar glass">
+    <div class="container nav-inner">
+      <a href="#home" class="logo">
+        <span class="logo-icon">CJ</span>
+        <span class="logo-text">Coxmic Jassi</span>
+      </a>
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="nav-links" id="navLinks">
+        <a href="#home" class="nav-link">Home</a>
+        <a href="#calculator" class="nav-link">Calculator</a>
+        <a href="#about" class="nav-link">About</a>
+      </nav>
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark/light mode">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/>
+        </svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+      <div class="container hero-content">
+        <div class="hero-badge">LPU Student Dashboard</div>
+        <h1 class="hero-title">
+          <span class="gradient-text">LPU Pass/Fail Calculator</span>
+        </h1>
+        <p class="hero-subtitle">Check your result instantly before official declaration.</p>
+        <a href="#calculator" class="btn btn-primary btn-glow">
+          <span>Start Calculating</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+      </div>
+    </section>
+
+    <!-- Calculator Section -->
+    <section id="calculator" class="calculator-section">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">Choose Your Subject</h2>
+          <p class="section-desc">Select a calculator, enter your marks, and get instant pass/fail prediction.</p>
+        </div>
+
+        <!-- Global Actions -->
+        <div class="global-actions glass">
+          <button class="btn btn-secondary" id="resetAllBtn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+            Reset All Calculators
+          </button>
+        </div>
+
+        <!-- Calculator Cards Grid -->
+        <div class="calculator-grid" id="calculatorGrid">
+          <!-- Cards injected by JS -->
+        </div>
+
+        <!-- Result History -->
+        <div class="history-section glass" id="historySection">
+          <h3 class="history-title">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            Recent Calculations
+          </h3>
+          <ul class="history-list" id="historyList">
+            <li class="history-empty">No calculations yet. Try a calculator above!</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about-section">
+      <div class="container">
+        <div class="about-card glass">
+          <div class="about-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+          </div>
+          <h2 class="about-title">About This Calculator</h2>
+          <p class="about-text">
+            This calculator helps Lovely Professional University (LPU) students estimate their pass/fail status based on internal and external assessment criteria before official results are announced.
+          </p>
+          <div class="about-meta">
+            <span class="about-tag">Theory</span>
+            <span class="about-tag">Practical</span>
+            <span class="about-tag">C Programming</span>
+            <span class="about-tag">DBMS</span>
+            <span class="about-tag">Communication Skills</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer glass">
+    <div class="container footer-inner">
+      <p class="footer-love">Made with ❤️ by Coxmic Jassi</p>
+      <a
+        href="https://www.instagram.com/coxmic_jassi/?utm_source=ig_web_button_share_sheet"
+        class="footer-insta"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Follow Coxmic Jassi on Instagram"
+      >
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+          <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
+          <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
+        </svg>
+        <span>@coxmic_jassi</span>
+      </a>
+      <p class="footer-copy">© 2026 Coxmic Jassi. All Rights Reserved.</p>
+    </div>
+  </footer>
+
+  <!-- Back to Top -->
+  <button class="back-to-top" id="backToTop" aria-label="Back to top">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 15l-6-6-6 6"/></svg>
+  </button>
+
+  <script src="script.js"></script>
+</body>
+</html>
